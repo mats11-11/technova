@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechNova - Robot Wall‑E contra la contaminación</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #0b1f1a, #102f28);
+      color: white;
+      overflow-x: hidden;
+    }
+
+    /* NAVBAR */
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      color: #00ff9c;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 25px;
+      list-style: none;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      transition: .3s;
+    }
+
+    nav a:hover {
+      color: #00ff9c;
+    }
+
+    /* HERO */
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    .hero h1 {
+      font-size: 60px;
+      background: linear-gradient(90deg,#00ff9c,#00d9ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin-top: 20px;
+      opacity: .8;
+    }
+
+    .btn {
+      margin-top: 30px;
+      padding: 15px 30px;
+      border-radius: 30px;
+      border: none;
+      background: linear-gradient(90deg,#00ff9c,#00d9ff);
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+    }
+
+    section {
+      padding: 100px 40px;
+    }
+
+    .title {
+      text-align: center;
+      font-size: 40px;
+      margin-bottom: 40px;
+      color: #00ff9c;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.05);
+      padding: 30px;
+      border-radius: 20px;
+      transition: .3s;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      background: rgba(0,255,156,0.1);
+    }
+
+    .robot {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .robot img {
+      width: 300px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px);} 
+      50% { transform: translateY(-15px);} 
+      100% { transform: translateY(0px);} 
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+
+    .stat {
+      font-size: 40px;
+      font-weight: bold;
+      color: #00ff9c;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px;
+      background: rgba(0,0,0,0.5);
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+<nav>
+<div class="logo">TechNova</div>
+<ul>
+<li><a href="#inicio">Inicio</a></li>
+<li><a href="#problema">Problema</a></li>
+<li><a href="#robot">Robot</a></li>
+<li><a href="#impacto">Impacto</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="hero" id="inicio">
+<h1>TechNova</h1>
+<p>Un robot inspirado en Wall‑E diseñado para combatir la contaminación ambiental mediante recolección inteligente de residuos y monitoreo ecológico.</p>
+<button class="btn" onclick="scrollToSection()">Ver Proyecto</button>
+</section>
+
+<section id="problema">
+<h2 class="title">Problema Ambiental</h2>
+<div class="cards">
+<div class="card">
+<h3>Contaminación</h3>
+<p>Las ciudades generan toneladas de basura que contaminan el suelo y el aire.</p>
+</div>
+
+<div class="card">
+<h3>Plástico</h3>
+<p>Los residuos plásticos tardan cientos de años en degradarse.</p>
+</div>
+
+<div class="card">
+<h3>Falta de reciclaje</h3>
+<p>Muchas personas no separan los residuos correctamente.</p>
+</div>
+</div>
+</section>
+
+<section id="robot">
+<h2 class="title">Robot TechNova</h2>
+<div class="robot">
+<img src="https://i.imgur.com/2DhmtJ4.png">
+<div>
+<h3>¿Qué hace?</h3>
+<p>El robot TechNova inspirado en Wall‑E detecta basura, la recoge con sus brazos robóticos y la guarda para llevarla a un mejor lugar.</p>
+
+<ul>
+<li>♻️ Recolección automática</li>
+<li>🤖 Movimiento con servos</li>
+<li>🌱 Monitoreo ambiental</li>
+<li>🌿Automatización de basura</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="impacto">
+<h2 class="title">Impacto Ambiental</h2>
+<div class="stats">
+<div>
+<div class="stat" data-target="85">0</div>
+<p>Reducción de basura</p>
+</div>
+
+<div>
+<div class="stat" data-target="60">0</div>
+<p>Mejora reciclaje</p>
+</div>
+
+<div>
+<div class="stat" data-target="100">0</div>
+<p>Compromiso ambiental</p>
+</div>
+</div>
+</section>
+
+<footer>
+Proyecto TechNova - Robot Wall‑E contra la contaminación
+</footer>
+
+<script>
+function scrollToSection(){
+ document.querySelector("#problema").scrollIntoView({
+ behavior:"smooth"
+ })
+}
+
+// animacion numeros
+const counters = document.querySelectorAll('.stat');
+
+counters.forEach(counter => {
+const update = () => {
+const target = +counter.getAttribute('data-target');
+const c = +counter.innerText;
+const increment = target / 100;
+
+if(c < target){
+counter.innerText = Math.ceil(c + increment);
+setTimeout(update,20);
+} else {
+counter.innerText = target;
+}
+}
+
+update();
+});
+
+</script>
+
+</body>
+</html>
