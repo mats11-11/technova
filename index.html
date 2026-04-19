@@ -170,9 +170,177 @@
       background: rgba(0,0,0,0.5);
     }
 
+    /* fondo animado */
+
+.background {
+position: fixed;
+width: 100%;
+height: 100%;
+top: 0;
+left: 0;
+z-index: -1;
+overflow: hidden;
+}
+
+.background span {
+position: absolute;
+display: block;
+width: 20px;
+height: 20px;
+background: rgba(0,255,150,0.2);
+animation: animate 25s linear infinite;
+bottom: -150px;
+border-radius: 50%;
+}
+
+.background span:nth-child(1){
+left: 25%;
+width: 80px;
+height: 80px;
+animation-delay: 0s;
+}
+
+.background span:nth-child(2){
+left: 10%;
+animation-delay: 2s;
+animation-duration: 12s;
+}
+
+.background span:nth-child(3){
+left: 70%;
+animation-delay: 4s;
+}
+
+.background span:nth-child(4){
+left: 40%;
+width: 60px;
+height: 60px;
+animation-duration: 18s;
+}
+
+.background span:nth-child(5){
+left: 65%;
+}
+
+.background span:nth-child(6){
+left: 75%;
+width: 110px;
+height: 110px;
+}
+
+.background span:nth-child(7){
+left: 35%;
+}
+
+.background span:nth-child(8){
+left: 50%;
+width: 25px;
+height: 25px;
+}
+
+.background span:nth-child(9){
+left: 20%;
+width: 15px;
+height: 15px;
+}
+
+.background span:nth-child(10){
+left: 85%;
+width: 90px;
+height: 90px;
+}
+
+@keyframes animate {
+0% {
+transform: translateY(0) rotate(0deg);
+opacity: 1;
+}
+
+100% {
+transform: translateY(-1000px) rotate(720deg);
+opacity: 0;
+}
+}
+
+/* Tierra animada */
+
+.earth-orbit{
+position: fixed;
+top: 50%;
+left: 50%;
+transform: translate(-50%,-50%);
+width: 600px;
+height: 600px;
+z-index: -2;
+pointer-events: none;
+}
+
+/* orbita */
+.orbit{
+position: absolute;
+width: 100%;
+height: 100%;
+border: 1px dashed rgba(0,255,150,0.2);
+border-radius: 50%;
+animation: rotate 40s linear infinite;
+}
+
+/* planeta tierra */
+.earth{
+position: absolute;
+width: 120px;
+height: 120px;
+background: url("https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg");
+background-size: cover;
+border-radius: 50%;
+top: -60px;
+left: 50%;
+transform: translateX(-50%);
+box-shadow: 0 0 40px rgba(0,150,255,0.5);
+animation: spin 20s linear infinite;
+}
+
+/* rotacion de la orbita */
+@keyframes rotate{
+from{
+transform: rotate(0deg);
+}
+to{
+transform: rotate(360deg);
+}
+}
+
+/* giro del planeta */
+@keyframes spin{
+from{
+transform: translateX(-50%) rotate(0deg);
+}
+to{
+transform: translateX(-50%) rotate(360deg);
+}
+}
+
+
+
   </style>
 </head>
 <body>
+  <div class="earth-orbit">
+  <div class="orbit"></div>
+  <div class="earth"></div>
+</div>
+  <div class="background">
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+</div>
 
 <header>
 <nav>
@@ -228,6 +396,59 @@
 </ul>
 </div>
 </div>
+
+<section id="funcionamiento">
+<h2 class="title">¿Cómo funciona TechNova?</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>1. Detecta basura</h3>
+<p>Utiliza sensores para identificar residuos en el suelo.</p>
+</div>
+
+<div class="card">
+<h3>2. Recoge</h3>
+<p>Los brazos robóticos recogen los desechos automáticamente.</p>
+</div>
+
+<div class="card">
+<h3>3. Clasifica</h3>
+<p>Separa plástico, metal y papel para reciclaje.</p>
+</div>
+
+<div class="card">
+<h3>4. Deposita</h3>
+<p>Coloca la basura en contenedores adecuados.</p>
+</div>
+
+</div>
+</section>
+
+<section id="componentes">
+<h2 class="title">Componentes del Robot</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Arduino</h3>
+<p>Controla todos los movimientos del robot.</p>
+</div>
+
+<div class="card">
+<h3>Servomotores</h3>
+<p>Mueven los brazos y la cabeza del robot.</p>
+</div>
+
+<div class="card">
+<h3>Batería</h3>
+<p>Alimenta el robot de forma portátil.</p>
+</div>
+
+</div>
+</section>
+
+
 </section>
 
 <section id="impacto">
@@ -249,6 +470,53 @@
 </div>
 </div>
 </section>
+
+<section>
+<h2 class="title">La Contaminación Mundial</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>2.1 Billones</h3>
+<p>Toneladas de basura al año.</p>
+</div>
+
+<div class="card">
+<h3>1 Millón</h3>
+<p>Botellas plásticas cada minuto.</p>
+</div>
+
+<div class="card">
+<h3>90%</h3>
+<p>Del plástico no se recicla.</p>
+</div>
+
+</div>
+</section>
+
+<section>
+<h2 class="title">Objetivos del Proyecto</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Reducir basura</h3>
+<p>Disminuir la contaminación en espacios públicos.</p>
+</div>
+
+<div class="card">
+<h3>Concientizar</h3>
+<p>Promover el cuidado del medio ambiente.</p>
+</div>
+
+<div class="card">
+<h3>Innovar</h3>
+<p>Crear tecnología ecológica accesible.</p>
+</div>
+
+</div>
+</section>
+
 
 <footer>
 Proyecto TechNova - Robot Wall‑E contra la contaminación
